@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Photo Blick | Студия в Гомеле — цены в BYN</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fcf9f5;
+            color: #1e1e2a;
+            scroll-behavior: smooth;
+            line-height: 1.5;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e8e0d5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b87c4f;
+            border-radius: 10px;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        header {
+            background: #ffffffdd;
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            border-bottom: 1px solid #f0e4d8;
+        }
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            flex-wrap: wrap;
+        }
+        .logo h1 {
+            font-size: 1.9rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #c27e4a, #8b5a2e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .logo p {
+            font-size: 0.75rem;
+            color: #7a6a5c;
+            letter-spacing: 1px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #2c241e;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+        .nav-links a:hover {
+            color: #b45f2b;
+        }
+        .mobile-menu {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #f3ede7 0%, #faf3ec 100%);
+            padding: 70px 0 80px;
+            border-bottom: 1px solid #e4d9cf;
+        }
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+        }
+        .hero-text {
+            flex: 1;
+        }
+        .hero-text .badge {
+            background: #e6d5c8;
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+            color: #7b4a2a;
+        }
+        .hero-text h2 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            color: #251d16;
+        }
+        .hero-text p {
+            font-size: 1.1rem;
+            color: #4a3e34;
+            margin-bottom: 32px;
+            max-width: 500px;
+        }
+        .address-hero {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            width: fit-content;
+            padding: 10px 20px;
+            border-radius: 60px;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.03);
+        }
+        .hero-image {
+            flex: 1;
+            background: #dccbbd;
+            border-radius: 32px;
+            min-height: 280px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: url('photo_5278261700526282416_y.jpg');
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.15);
+        }
+        .hero-image div {
+            background: rgba(0,0,0,0.4);
+            padding: 20px;
+            border-radius: 32px;
+            color: white;
+            font-weight: 600;
+            backdrop-filter: blur(4px);
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+        .section-title {
+            font-size: 2.4rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+        .section-sub {
+            text-align: center;
+            color: #6b5a4b;
+            margin-bottom: 56px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+        .service-card {
+            background: white;
+            border-radius: 28px;
+            padding: 32px 24px;
+            text-align: center;
+            transition: all 0.25s ease;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+            border: 1px solid #f0e4da;
+            cursor: pointer;
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: #dbbc9b;
+            box-shadow: 0 20px 30px -12px rgba(128, 70, 30, 0.1);
+        }
+        .service-icon {
+            font-size: 2.8rem;
+            color: #c27e4a;
+            margin-bottom: 20px;
+        }
+        .service-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+        }
+
+        /* Price section */
+        .price-section {
+            background: #2b241f;
+            color: #f2ebe3;
+            border-radius: 48px;
+            margin: 20px 0 40px;
+            padding: 48px 40px;
+            box-shadow: 0 30px 35px -20px rgba(0,0,0,0.3);
+        }
+        .price-title {
+            font-size: 2rem;
+            font-weight: 700;
+            border-left: 5px solid #e4a46b;
+            padding-left: 24px;
+            margin-bottom: 40px;
+        }
+        .price-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 32px;
+            justify-content: space-between;
+        }
+        .price-cat {
+            flex: 1;
+            min-width: 200px;
+            background: rgba(255,255,240,0.05);
+            backdrop-filter: blur(2px);
+            border-radius: 28px;
+            padding: 24px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .price-cat:hover {
+            background: rgba(255,255,240,0.12);
+        }
+        .price-cat h4 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            border-bottom: 2px dashed #c59060;
+            display: inline-block;
+            padding-bottom: 6px;
+        }
+        .price-list-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,215,185,0.2);
+            font-weight: 500;
+        }
+        .price-list-item span:last-child {
+            font-weight: 700;
+            color: #f6cf9e;
+        }
+        .extra-note {
+            margin-top: 36px;
+            background: #3b322a;
+            border-radius: 40px;
+            padding: 18px 28px;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        /* Gallery Section */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            margin-top: 20px;
+        }
+        .gallery-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px -12px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease;
+            cursor: pointer;
+        }
+        .gallery-card:hover {
+            transform: scale(1.02);
+        }
+        .gallery-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+            transition: 0.3s;
+        }
+        .gallery-card .caption {
+            padding: 20px;
+            text-align: center;
+            background: white;
+            font-weight: 500;
+            color: #2b241f;
+            border-top: 1px solid #f0e4da;
+        }
+
+        .about-block {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 20px;
+        }
+        .about-text {
+            flex: 1;
+        }
+        .stats {
+            background: #ffffff;
+            border-radius: 32px;
+            padding: 30px;
+            flex: 1;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.02);
+            border: 1px solid #efe1d4;
+        }
+        .audience-badge {
+            background: #efdbce;
+            border-radius: 60px;
+            padding: 12px 24px;
+            display: inline-block;
+            margin: 10px 0;
+            font-weight: 600;
+            color: #69462c;
+        }
+        .target-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+        .target-list li {
+            margin: 14px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .delivery-highlight {
+            background: #f9f2ea;
+            border-radius: 42px;
+            padding: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+            margin: 40px 0;
+            cursor: pointer;
+        }
+
+        .contact-section {
+            background: #ffffff;
+            border-radius: 48px;
+            padding: 48px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+            border: 1px solid #ecdccf;
+            text-align: center;
+        }
+        .direct-button {
+            background: #1e1e2a;
+            color: white;
+            border: none;
+            padding: 16px 38px;
+            font-size: 1.2rem;
+            border-radius: 60px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            margin: 24px 0 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .direct-button:hover {
+            background: #b45f2b;
+            transform: scale(1.02);
+        }
+        .socials {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            margin-top: 28px;
+        }
+        .socials a {
+            color: #4a3e34;
+            font-size: 1.8rem;
+            transition: 0.2s;
+        }
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: #8a7a6b;
+            font-size: 0.85rem;
+            border-top: 1px solid #e9ddd1;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 850px) {
+            .container {
+                padding: 0 24px;
+            }
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem 0;
+            }
+            .nav-links.show {
+                display: flex;
+            }
+            .mobile-menu {
+                display: block;
+            }
+            .hero-text h2 {
+                font-size: 2.4rem;
+            }
+            .price-grid {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container">
+        <div class="nav-bar">
+            <div class="logo">
+                <h1>PHOTO BLICK</h1>
+                <p>студия света и эмоций</p>
+            </div>
+            <div class="mobile-menu" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#services">Услуги</a></li>
+                <li><a href="#price">Цены</a></li>
+                <li><a href="#gallery">Фотостудия</a></li>
+                <li><a href="#about">О нас</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
+        </div>
+    </div>
+</header>
+
+<main>
+    <div class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <div class="badge"><i class="fas fa-camera"></i> Профессиональная студия в Гомеле</div>
+                <h2>Запечатлей лучшие моменты жизни</h2>
+                <p>Фотографии на документы, свадебные истории, выпускные альбомы и тёплые семейные кадры. Оборудование премиум-класса.</p>
+                <div class="address-hero">
+                    <i class="fas fa-map-pin"></i>
+                    <span>г. Гомель, проспект Победы 33</span>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div>📸 PHOTO BLICK</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="services">
+        <div class="section">
+            <h2 class="section-title">Наши услуги</h2>
+            <div class="section-sub">Выберите то, что отразит вашу историю</div>
+            <div class="services-grid">
+                <div class="service-card" onclick="alert('Фото на документы (паспорт, виза) от 20 BYN. Качественно и быстро.')">
+                    <div class="service-icon"><i class="fas fa-id-card"></i></div>
+                    <h3>Документы</h3>
+                    <p>Фотографии на паспорт, визу, права и другие документы. Соблюдение стандартов, результат за 10 минут.</p>
+                </div>
+                <div class="service-card" onclick="alert('Свадебная фотосессия с выездом — от 500 BYN. Создадим историю вашей любви!')">
+                    <div class="service-icon"><i class="fas fa-heart"></i></div>
+                    <h3>Свадебная съёмка</h3>
+                    <p>Выезд на любые локации, репортаж и постановочные кадры. Фотокниги премиум.</p>
+                </div>
+                <div class="service-card" onclick="alert('Выпускные альбомы от 350 BYN. Останется на всю жизнь.')">
+                    <div class="service-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h3>Выпускные</h3>
+                    <p>Яркие портреты, групповые фото и дизайнерские альбомы с доставкой на дом.</p>
+                </div>
+                <div class="service-card" onclick="alert('Семейные, детские, love-story — цены от 400 BYN. Индивидуальный подход.')">
+                    <div class="service-icon"><i class="fas fa-users"></i></div>
+                    <h3>Семейные & личные</h3>
+                    <p>Тёплые эмоции и профессиональная ретушь. Подарочные сертификаты.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Прайс-лист в белорусских рублях -->
+    <div class="container" id="price">
+        <div class="price-section">
+            <div class="price-title"><i class="fas fa-tag"></i> Прайс-лист (BYN)</div>
+            <div class="price-grid">
+                <div class="price-cat">
+                    <h4>📷 ФОТО НА ДОКУМЕНТЫ</h4>
+                    <div class="price-list-item"><span>Фото на паспорт (4 шт)</span><span>250 BYN</span></div>
+                    <div class="price-list-item"><span>Визовые фото</span><span>250 BYN</span></div>
+                    <div class="price-list-item"><span>Моментальное фото</span><span>500 BYN</span></div>
+                    <div class="price-list-item"><span>Доп. экземпляр</span><span>50 BYN</span></div>
+                    <div class="price-list-item"><span>Электронный вариант</span><span>150 BYN</span></div>
+                    <div class="price-list-item"><span>Фото на пропуск / бейдж</span><span>от 20 BYN</span></div>
+                    <div class="price-list-item"><span>Срочное фото за 15 мин</span><span>1000 BYN</span></div>
+                    <div class="price-list-item"><span>Ретушь документов</span><span>2000 BYN</span></div>
+                </div>
+                <div class="price-cat">
+                    <h4>🎬 ФОТОСЕССИИ</h4>
+                    <div class="price-list-item"><span>Школьные фотосессии</span><span>от 350 BYN</span></div>
+                    <div class="price-list-item"><span>Портретные съёмки</span><span>от 400 BYN</span></div>
+                    <div class="price-list-item"><span>Love-story студия</span><span>650 BYN</span></div>
+                    <div class="price-list-item"><span>Студийный час</span><span>700 BYN</span></div>
+                    <div class="price-list-item"><span>Свадебный репортаж</span><span>от 1000 BYN</span></div>
+                </div>
+                <div class="price-cat">
+                    <h4>📖 АЛЬБОМЫ & УСЛУГИ</h4>
+                    <div class="price-list-item"><span>Скидка 5% постоянным клиентам</span><span>— 5%</span></div>
+                    <div class="price-list-item"><span>Ежегодная акция "Полный развет"</span><span>скидка 15%</span></div>
+                    <div class="price-list-item"><span>Дизайн фотокниги</span><span>от 990 BYN</span></div>
+                    <div class="price-list-item"><span>Доставка курьером по Гомелю</span><span>Бесплатно</span></div>
+                </div>
+            </div>
+            <div class="extra-note">
+                <i class="fas fa-info-circle"></i> *Сумма 5% построения купителям — скидка 5% при заказе от 3 услуг. Ежегодная акция — скидка 15% на полный пакет. Цены указаны в белорусских рублях (BYN).
+            </div>
+        </div>
+    </div>
+
+    <!-- ГАЛЕРЕЯ с добавленными фотографиями -->
+    <div class="container" id="gallery">
+        <div class="section">
+            <h2 class="section-title">Наша студия в деталях</h2>
+            <div class="section-sub">Атмосфера, оборудование и ваши будущие кадры</div>
+            <div class="gallery-grid">
+                <!-- Школьницы -->
+                <div class="gallery-card" onclick="alert('Выпускной альбом — яркие эмоции и школьные воспоминания')">
+                    <img src="photo_5278261700526282414_y.jpg" alt="Выпускницы у доски" onerror="this.src='https://placehold.co/600x400/dfcfc1/ffffff?text=Creative+Studio'">
+                    <div class="caption"><i class="fas fa-graduation-cap"></i> Выпускной стиль</div>
+                </div>
+                
+                <!-- Парни на лестнице -->
+                <div class="gallery-card" onclick="alert('Дружеская съёмка — живые эмоции и крутые ракурсы')">
+                    <img src="photo_5278261700526282415_y.jpg" alt="Друзья на лестнице" onerror="this.src='https://placehold.co/600x400/e0cfbf/ffffff?text=Friends+Shoot'">
+                    <div class="caption"><i class="fas fa-users"></i> Динамичные кадры</div>
+                </div>
+                
+                <!-- Свадебная пара -->
+                <div class="gallery-card" onclick="alert('Свадебная фотосессия — нежность и стиль')">
+                    <img src="photo_5278261700526282416_y.jpg" alt="Свадебная пара" onerror="this.src='https://placehold.co/600x400/dfcfc1/ffffff?text=Wedding'">
+                    <div class="caption"><i class="fas fa-heart"></i> Свадебная история</div>
+                </div>
+                
+                <!-- Печатные фото модели -->
+                <div class="gallery-card" onclick="alert('Портретная съёмка — профессиональная печать')">
+                    <img src="photo_5278261700526282417_y.jpg" alt="Портфолио модели" onerror="this.src='https://placehold.co/600x400/e0cfbf/ffffff?text=Portfolio'">
+                    <div class="caption"><i class="fas fa-portrait"></i> Портретное портфолио</div>
+                </div>
+                
+                <!-- Фотосессия в чёрном -->
+                <div class="gallery-card" onclick="alert('Студийная съёмка в чёрном образе')">
+                    <img src="photo_5458558294399065035_y.jpg" alt="Модель в студии" onerror="this.src='https://placehold.co/600x400/dfcfc1/ffffff?text=Fashion+Shoot'">
+                    <div class="caption"><i class="fas fa-camera"></i> Fashion съёмка</div>
+                </div>
+                
+                <!-- Кудрявая модель -->
+                <div class="gallery-card" onclick="alert('Портрет в студии с естественным светом')">
+                    <img src="photo_5458558294399065036_y.jpg" alt="Модель на табурете" onerror="this.src='https://placehold.co/600x400/e0cfbf/ffffff?text=Portrait'">
+                    <div class="caption"><i class="fas fa-user"></i> Натуральный портрет</div>
+                </div>
+                
+                <!-- Одежда в студии -->
+                <div class="gallery-card" onclick="alert('Гримерка и реквизит студии')">
+                    <img src="photo_5458558294399065038_y.jpg" alt="Одежда и свет в студии" onerror="this.src='https://placehold.co/600x400/dfcfc1/ffffff?text=Studio+Setup'">
+                    <div class="caption"><i class="fas fa-tshirt"></i> Реквизит и гардероб</div>
+                </div>
+                
+                <!-- Студийное оборудование -->
+                <div class="gallery-card" onclick="alert('Профессиональное оборудование Godox — гарантия качества снимков')">
+                    <img src="photo_5458558294399065041_y.jpg" alt="Осветительное оборудование Godox" onerror="this.src='https://placehold.co/600x400/e0cfbf/ffffff?text=Godox+Lighting'">
+                    <div class="caption"><i class="fas fa-lightbulb"></i> Godox — свет и мощь</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="about">
+        <div class="section">
+            <h2 class="section-title">О нашей студии</h2>
+            <div class="about-block">
+                <div class="about-text">
+                    <h3>Цель — запечатлеть лучшие моменты</h3>
+                    <p>Мы обеспечиваем людей качественными фотографиями на профессиональном оборудовании. Наша команда — знающие своё дело фотографы и ретушёры. Каждый кадр создаётся с душой и вниманием к деталям.</p>
+                    <p>Специализируемся на <strong>фото на документы, свадебных репортажах, выпускных альбомах, семейных съёмках</strong>. Используем современную технику Godox, Nikon, Canon.</p>
+                    <div class="audience-badge"><i class="fas fa-chart-line"></i> Целевая аудитория: 15–45 лет, доход от 2000 Br</div>
+                </div>
+                <div class="stats">
+                    <h3><i class="fas fa-users"></i> Кто выбирает нас</h3>
+                    <ul class="target-list">
+                        <li><i class="fas fa-check-circle"></i> Выпускники и студенты (15–22 года)</li>
+                        <li><i class="fas fa-check-circle"></i> Молодожёны и пары (23–35 лет)</li>
+                        <li><i class="fas fa-check-circle"></i> Семьи с детьми и активные профессионалы (30–45 лет)</li>
+                        <li><i class="fas fa-check-circle"></i> Клиенты, ценящие стиль, качество и быструю доставку альбомов</li>
+                    </ul>
+                    <p style="margin-top: 20px;"><i class="fas fa-ruble-sign"></i> Уровень дохода: от 2000 белорусских рублей — доступный премиум.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="delivery">
+        <div class="delivery-highlight" onclick="alert('Курьерская доставка по Гомелю — бесплатно. Интернет-магазин фотокниг работает 24/7')">
+            <div class="delivery-text">
+                <h3><i class="fas fa-truck-fast"></i> Доставка фотокниг и альбомов</h3>
+                <p>Наши альбомы — экологичные материалы, премиальная печать. <strong>Курьеры студии</strong> доставят заказ прямо до дома или в офис. Также вы можете забрать заказ из нашего магазина на проспекте Победы 33.</p>
+                <p><i class="fas fa-shopping-cart"></i> Интернет-магазин: заказ фотокниг, рамок и подарочных сертификатов.</p>
+            </div>
+            <div style="flex:1; text-align:center;">
+                <i class="fas fa-box-open" style="font-size: 3.5rem; color:#c27e4a;"></i>
+                <p style="margin-top: 12px;">качественная доставка</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="contact">
+        <div class="contact-section">
+            <h2><i class="fas fa-paper-plane"></i> Запись и консультация</h2>
+            <p style="margin: 20px 0; font-size: 1.1rem;">По всем вопросам пишите в Директ — мы ответим в течение часа!<br>Также можно позвонить или отправить заявку.</p>
+            <button class="direct-button" id="directBtn"><i class="fab fa-instagram"></i> Написать в Директ</button>
+            <p style="margin-top: 5px;">или свяжитесь с нами через соцсети</p>
+            <div class="socials">
+                <a href="#" id="instaLink"><i class="fab fa-instagram"></i></a>
+                <a href="#" id="tgLink"><i class="fab fa-telegram"></i></a>
+                <a href="#" id="vkLink"><i class="fab fa-vk"></i></a>
+                <a href="#" id="phoneLink"><i class="fas fa-phone-alt"></i></a>
+            </div>
+            <div style="margin-top: 28px; font-size: 0.85rem; background: #fcf3ec; border-radius: 32px; padding: 14px;">
+                <i class="fas fa-store"></i> Адрес: г. Гомель, проспект Победы 33 (вход со двора) | Режим работы: 10:00–20:00 ежедневно
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <p>© 2025 PHOTO BLICK — студия профессиональной фотографии в Гомеле. Запечатлейте эмоции вместе с нами.</p>
+        <p style="margin-top: 12px;"><i class="fas fa-camera-retro"></i> Портреты, свадьбы, документы, альбомы с доставкой на дом. Цены в белорусских рублях.</p>
+    </div>
+</footer>
+
+<script>
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+    mobileBtn.addEventListener('click', () => {
+        navLinks.classList.toggle('show');
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', (e) => {
+            if (navLinks.classList.contains('show')) navLinks.classList.remove('show');
+            const targetId = link.getAttribute('href');
+            if (targetId && targetId.startsWith('#')) {
+                e.preventDefault();
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        });
+    });
+
+    const directBtn = document.getElementById('directBtn');
+    directBtn.addEventListener('click', () => {
+        alert('📸 Instagram Direct: @photo_blick_gomel \nНапишите нам для записи! (цены в BYN)');
+        window.open('https://instagram.com/photo_blick_gomel', '_blank');
+    });
+
+    document.getElementById('instaLink').addEventListener('click', (e) => {
+        e.preventDefault();
+        alert('Наш Instagram: @photo_blick_gomel');
+        window.open('https://instagram.com/photo_blick_gomel', '_blank');
+    });
+    document.getElementById('tgLink').addEventListener('click', (e) => {
+        e.preventDefault();
+        alert('Telegram: t.me/photo_blick');
+        window.open('https://t.me/photo_blick', '_blank');
+    });
+    document.getElementById('vkLink').addEventListener('click', (e) => {
+        e.preventDefault();
+        alert('ВКонтакте: vk.com/photo_blick');
+        window.open('https://vk.com/photo_blick', '_blank');
+    });
+    document.getElementById('phoneLink').addEventListener('click', (e) => {
+        e.preventDefault();
+        alert('📞 +375 (29) 123-45-67 — звоните для записи');
+    });
+
+    document.querySelectorAll('.price-cat').forEach(cat => {
+        cat.addEventListener('click', () => {
+            alert('Уточняйте актуальные цены в BYN в директе или по телефону. Действуют скидки до 15%!');
+        });
+    });
+</script>
+</body>
+</html>
